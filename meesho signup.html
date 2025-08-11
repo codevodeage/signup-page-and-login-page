@@ -1,0 +1,154 @@
+< html>
+<head>
+   <title>Meesho Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: black;
+    }
+
+    .signup-container {
+      border: 1px solid lightgray;
+      border-radius: 8px;
+      padding: 40px 30px;
+      width: 320px;
+      box-shadow: 0 4px 10px lightgray;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: bold;
+      font-size: 28px;
+      color: crimson;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border: 1px solid silver;
+      border-radius: 4px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: darkred;
+    }
+
+    .error {
+      color: red;
+      margin-bottom: 15px;
+      font-size: 0.9em;
+      text-align: center;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+      color: gray;
+    }
+
+    .footer-text a {
+      color: crimson;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <div class="logo">Meesho</div>
+    <h2>Create your account</h2>
+    <form id="signup-form">
+      <div class="error" id="signup-error"></div>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Create a password" required />
+
+      <button type="submit">Sign Up</button>
+    </form>
+    <div class="footer-text">
+      Already have an account? <a href="#">Login here</a>
+    </div>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById('signup-form');
+    const signupError = document.getElementById('signup-error');
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      signupError.textContent = '';
+
+      const name = signupForm.fullname.value.trim();
+      const email = signupForm.email.value.trim();
+      const password = signupForm.password.value;
+
+      if (name.length < 3) {
+        signupError.textContent = 'Name must be at least 3 characters.';
+        return;
+      }
+      if (!email.includes('@')) {
+        signupError.textContent = 'Please enter a valid email.';
+        return;
+      }
+      if (password.length < 6) {
+        signupError.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+
+      alert(`Sign Up Successful!\nName: ${name}\nEmail: ${email}`);
+      signupForm.reset();
+    });
+  </script>
+
+</body>
+</html>

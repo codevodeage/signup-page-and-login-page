@@ -1,0 +1,147 @@
+<html>
+<head>
+  <title>Meesho Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: black;
+    }
+
+    .login-container {
+      border: 1px solid lightgray;
+      border-radius: 8px;
+      padding: 40px 30px;
+      width: 320px;
+      box-shadow: 0 4px 10px lightgray;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: bold;
+      font-size: 28px;
+      color: crimson; /* Meesho’s signature red */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border: 1px solid silver;
+      border-radius: 4px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: darkred;
+    }
+
+    .error {
+      color: red;
+      margin-bottom: 15px;
+      font-size: 0.9em;
+      text-align: center;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+      color: gray;
+    }
+
+    .footer-text a {
+      color: crimson;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="logo">Meesho</div>
+    <h2>Login to your account</h2>
+    <form id="login-form">
+      <div class="error" id="login-error"></div>
+      <label for="email">Mobile number or Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter mobile or email" required />
+      
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required />
+      
+      <button type="submit">Login</button>
+    </form>
+    <div class="footer-text">
+      New to Meesho? <a href="#">Create an account</a>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loginError.textContent = '';
+
+      const email = loginForm.email.value.trim();
+      const password = loginForm.password.value;
+
+      // Basic validation
+      if (!email) {
+        loginError.textContent = 'Please enter your mobile number or email.';
+        return;
+      }
+      if (password.length < 6) {
+        loginError.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+
+      // Simulate login success (replace with actual backend login)
+      alert(`Welcome back!\nEmail/Mobile: ${email}`);
+      loginForm.reset();
+    });
+  </script>
+
+</body>
+</html>
+
